@@ -543,7 +543,6 @@ if (function_exists('acf_add_options_page')) {
 /*** ДЕЛАЕМ ПРАВИЛЬНЫЙ DESCRIPTION ДЛЯ КАЖДОЙ СТРАНИЦЫ ***/
 function echo_description()
 {
-
     // Если страница стандартной категории поста
     if (is_category()) {
         echo wp_strip_all_tags(category_description());
@@ -561,3 +560,19 @@ function echo_description()
     }
 }
 /*** END ДЕЛАЕМ ПРАВИЛЬНЫЙ DESCRIPTION ДЛЯ КАЖДОЙ СТРАНИЦЫ ***/
+
+
+/*** НАСТРОЙКИ ОТПРАВКИ ПОЧТЫ ***/
+function site100ru_phpmailer_smtp( $phpmailer ) {
+    $phpmailer->isSMTP();
+    $phpmailer->Host       = 'smtp.mail.ru';
+    $phpmailer->Port       = 465;
+    $phpmailer->SMTPSecure = 'ssl';
+    $phpmailer->SMTPAuth   = true;
+    $phpmailer->Username   = '***REMOVED***';
+    $phpmailer->Password   = '***REMOVED***';
+    $phpmailer->From       = '***REMOVED***';
+    $phpmailer->FromName   = 'Сайт медовые-подарки.рф';
+    $phpmailer->CharSet    = 'UTF-8';
+}
+add_action( 'phpmailer_init', 'site100ru_phpmailer_smtp' );
